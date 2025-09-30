@@ -1,0 +1,223 @@
+/* === Reset simple === */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: #fff; /* neutre, pas de beige global */
+  color: #3d2914;
+  line-height: 1.5;
+}
+a { text-decoration: none; }
+
+/* === Container global === */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* === Header === */
+.header {
+  background: #fff; /* blanc fixe */
+  border-bottom: 1px solid #d4c4b0;
+  padding: 10px 0;
+
+ position: sticky;  /* colle quand il atteint le haut */
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #8b5a3c;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav {
+  display: flex;
+  gap: 20px;
+}
+.nav a { color: #3d2914; font-weight: 500; }
+.nav a:hover { color: #8b5a3c; }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #7a6551;
+}
+.search input {
+  border: none;
+  border-bottom: 1px solid #d4c4b0;
+  padding: 3px 5px;
+  outline: none;
+}
+.auth-buttons { display: flex; gap: 10px; }
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn-light {
+  background: #f7f4f0;
+  color: #3d2914;
+  border: 1px solid #d4c4b0;
+}
+.btn-light:hover { background: #e8ddd4; }
+.btn-dark {
+  background: #8b5a3c;
+  color: #fff;
+  border: none;
+}
+.btn-dark:hover { background: #a06746; }
+
+/* === Footer === */
+.footer {
+  background: #fff; /* blanc fixe */
+  border-top: 1px solid #d4c4b0;
+  padding: 40px 20px;
+  font-size: 0.95rem;
+  color: #3d2914;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
+  gap: 40px;                /* espace plus généreux */
+  margin-bottom: 20px;
+  text-align: center;       /* centrage horizontal */
+}
+.footer-logo {
+  color: #8b5a3c;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* centré horizontalement */
+  gap: 8px;
+}
+.footer h3 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #3d2914;
+}
+.footer p, .footer a {
+  color: #3d2914;
+  margin: 6px 0;
+}
+.footer a:hover { color: #8b5a3c; }
+
+/* suppression des puces pour Liens utiles */
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;  /* icônes sociales centrées */
+  gap: 10px;
+  margin-top: 10px;
+}
+.socials a {
+  display: inline-block;
+  background: #f7f4f0;
+  border: 1px solid #d4c4b0;
+  color: #8b5a3c;
+  padding: 6px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+.socials a:hover { background: #e8ddd4; }
+.footer hr {
+  border: none;
+  border-top: 1px solid #d4c4b0;
+  margin: 20px 0;
+}
+.footer-bottom {
+  text-align: center;
+  color: #7a6551;
+  font-size: 0.85rem;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr; /* pile verticale */
+    text-align: center;
+    gap: 30px; /* espace vertical confortable */
+  }
+}
+
+/* === Contenu principal === */
+.main-content {
+  padding: 0; /* plus de padding parasite */
+}
+
+/* === Icônes globales (header + footer) === */
+.logo i {
+  font-size: 1.4rem;
+  color: #8b5a3c; /* cohérent avec le logo */
+}
+.search i {
+  font-size: 1rem;
+  color: #7a6551; /* cohérent avec la barre de recherche */
+}
+.footer-logo i {
+  font-size: 1.4rem;
+  color: #8b5a3c;
+}
+.footer p i {
+  margin-right: 8px;
+  color: #8b5a3c;
+}
+
+/* === Burger menu (CSS only) === */
+.nav-toggle {
+  display: none; /* on cache le checkbox */
+}
+.burger {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #3d2914;
+}
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #d4c4b0;
+    padding: 15px 20px;
+  }
+
+  /* Quand le checkbox est coché → afficher la nav */
+  .nav-toggle:checked ~ .nav {
+    display: flex;
+  }
+
+  /* cacher recherche et boutons en mobile */
+  .search, .auth-buttons {
+    display: none;
+  }
+}

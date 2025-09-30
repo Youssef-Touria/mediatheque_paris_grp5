@@ -1,0 +1,41 @@
+/* ================================
+   === Pages Erreurs ===============
+   ================================ */
+
+.error-page {
+  background: #f9f6f2;
+  text-align: center;
+  padding: 100px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-page h1 {
+  font-size: 6rem;
+  color: #8b5a3c;
+  margin-bottom: 20px;
+}
+
+.error-page p {
+  font-size: 1.4rem;
+  color: #7a6551;
+  margin-bottom: 30px;
+}
+
+.error-page .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #8b5a3c;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.error-page .btn:hover {
+  background: #6a422c;
+}

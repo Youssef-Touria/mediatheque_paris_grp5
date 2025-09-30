@@ -1,0 +1,159 @@
+/* === Authentification (login & register) === */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: #f9f6f2; /* beige clair de fond */
+}
+
+.auth-card {
+  background: #fffdf9;
+  border-radius: 18px;
+  padding: 30px 50px;  /* moins haut, plus large */
+  max-width: 700px;    /* largeur paysage */
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* === Header du formulaire === */
+.auth-header h1 {
+  font-size: 2rem;
+  color: #3d2914; /* brun foncé */
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  font-size: 1rem;
+  color: #7a5c3d; /* brun doux */
+  margin-bottom: 25px;
+}
+
+/* === Champs de formulaire === */
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3d2914;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c8a97e; /* camel doux */
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #8c6239; /* brun soutenu */
+  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.25);
+  outline: none;
+}
+
+/* === Boutons === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.25s ease;
+}
+
+.btn-primary {
+  background: #c8a97e; /* camel */
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #a67c52; /* camel foncé */
+}
+
+.btn-full {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+/* === Footer du formulaire === */
+.auth-footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #5c3d1e;
+}
+
+.auth-footer a {
+  color: #8c6239;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  color: #3d2914;
+}
+
+/* === Messages Flash === */
+.flash-messages {
+  margin-bottom: 20px;
+}
+
+.flash {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.flash.success {
+  background: #e6f7ec;
+  color: #276738;
+  border: 1px solid #a3d9a5;
+}
+
+.flash.error {
+  background: #fdecea;
+  color: #b02a37;
+  border: 1px solid #f5c2c7;
+}
+
+.flash.warning {
+  background: #fff8e6;
+  color: #9a6d1e;
+  border: 1px solid #ffe29a;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .auth-card {
+    max-width: 90%;    /* occupe presque tout en tablette */
+    padding: 25px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .auth-header h1 {
+    font-size: 1.5rem;
+  }
+}
